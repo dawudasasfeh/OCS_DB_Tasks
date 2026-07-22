@@ -5,14 +5,16 @@ CREATE TABLE Department(
 
 CREATE TABLE Users(
     ID INT PRIMARY KEY IDENTITY(1,1),
-    Name VARCHAR(256) NOT NULL,
+    UserName VARCHAR(256) NOT NULL,
     Password VARCHAR(60) NOT NULL,
-    Role VARCHAR(60),
+    Role VARCHAR(60) CHECK (Role IN ('Manager', 'Employee'))
 )
 
 CREATE TABLE Manager(
     ID INT PRIMARY KEY IDENTITY(1,1),
     UserID INT,
+    Name VARCHAR(256),
+    Age INT,
     FOREIGN KEY (UserID) REFERENCES USERS(ID),
     
 )
@@ -20,6 +22,7 @@ CREATE TABLE Manager(
 CREATE TABLE Employees(
     ID INT PRIMARY KEY IDENTITY(1,1),
     UserID INT,
+    Name VARCHAR(256),
     BirthDay DATE , 
     Phone VARCHAR(10),
     NationalID VARCHAR(10) UNIQUE,
@@ -49,5 +52,5 @@ CREATE TABLE ContactUs(
     ID INT PRIMARY KEY IDENTITY(1,1),
     Email VARCHAR(255) NOT NULL,
     Text VARCHAR(MAX),
-    SentAT DATE,
+    SentAT DATETIME,
 )

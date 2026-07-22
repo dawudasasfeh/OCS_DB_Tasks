@@ -174,7 +174,8 @@ UPDATE Courses SET Title = 'Advanced Programming' WHERE ID = 1;
 UPDATE Instructors SET Name = 'Ahmad A. Khalil', ProfilePhoto = 'photos/ahmad_new.jpg' WHERE ID = 1;
 UPDATE StudentCourses SET Status = 'Completed' WHERE StudentID = 4 AND CourseID = 5;
 
---DELETE--1
+--DELETE
+    --1
 DELETE FROM StudentCourses WHERE StudentID = 16;
 DELETE FROM Students WHERE ID = 16;
 DELETE FROM Users WHERE ID = 16;
@@ -189,11 +190,56 @@ DELETE FROM StudentCourses WHERE StudentID = 1 AND CourseID = 2;
 
     --4
 DELETE FROM StudentCourses WHERE Status = 'Dropped';
+
+    --5
 DELETE FROM StudentCourses WHERE Grade < 60;
 
 
 --JOIN
 
+    --1
+SELECT Students.Name AS StudentName, Courses.Title AS CourseName
+FROM Students
+INNER JOIN StudentCourses ON Students.ID = StudentCourses.StudentID
+INNER JOIN Courses ON StudentCourses.CourseID = Courses.ID;
+
+    --2
+SELECT Students.Name AS StudentName, Instructors.Name AS InstructorName
+FROM Students
+LEFT JOIN StudentCourses ON Students.ID = StudentCourses.StudentID
+LEFT JOIN Courses ON StudentCourses.CourseID = Courses.ID
+LEFT JOIN Instructors ON Courses.InstructorID = Instructors.ID;
+
+    --3
+SELECT Students.Name AS StudentName, Cities.Name AS CityName
+FROM Students
+LEFT JOIN Cities ON Students.CityID = Cities.ID;
+
+    --4
+SELECT Courses.Title AS CourseName, Instructors.Name AS InstructorName
+FROM Courses
+RIGHT JOIN Instructors ON Courses.InstructorID = Instructors.ID;
+
+    --5
+SELECT Students.Name AS StudentName, Courses.Title AS CourseName, StudentCourses.Grade, StudentCourses.Status
+FROM StudentCourses
+FULL OUTER JOIN Students ON StudentCourses.StudentID = Students.ID
+FULL OUTER JOIN Courses ON StudentCourses.CourseID = Courses.ID;
+
 --ALTER
+    --1
+EXEC sp_rename 'Cities', 'CitiesList';
+
+    --2
+EXEC sp_rename 'Instructors.ProfilePhoto', 'PhotoPath', 'COLUMN';
+
+    --3.
+ALTER TABLE Students ADD Email VARCHAR(255);
+
+    --4
+ALTER TABLE Students DROP COLUMN ProfilePhoto;
+
+    --5
+ALTER TABLE Courses ALTER COLUMN Title VARCHAR(300);
 
 --BOUNS

@@ -218,5 +218,6 @@ SELECT * FROM Employees FULL JOIN Departments ON Employees.EmployeeID = Departme
 SELECT Students.Name AS StudentName, Marks.Mark FROM Students INNER JOIN Marks ON Students.ID = Marks.StudentID WHERE Name = 'Ali'
 SELECT Customers.Name AS CustomerName, Orders.TotalPrice FROM Customers FULL JOIN Orders ON Customers.ID = Orders.CustomerID WHERE Name = 'Dawud'
 
+SELECT * FROM Students INNER JOIN Marks ON Students.ID = Marks.StudentID INNER JOIN Subjects ON Marks.SubjectID = Subjects.id;
 
 

@@ -1,6 +1,6 @@
 CREATE TABLE Department(
     ID INT PRIMARY KEY IDENTITY(1,1),
-    Name VARCHAR(50) NOT NULL UNIQUE,
+    Name VARCHAR(50) NOT NULL UNIQUE
 )
 
 CREATE TABLE Users(
@@ -15,7 +15,7 @@ CREATE TABLE Manager(
     UserID INT,
     Name VARCHAR(256),
     Age INT,
-    FOREIGN KEY (UserID) REFERENCES USERS(ID),
+    FOREIGN KEY (UserID) REFERENCES USERS(ID)
     
 )
 
@@ -32,7 +32,7 @@ CREATE TABLE Employees(
     EntryDate DATE,
     DepartmentID INT,
     FOREIGN KEY (UserID) REFERENCES USERS(ID),
-    FOREIGN KEY (DepartmentID) REFERENCES Department(ID),
+    FOREIGN KEY (DepartmentID) REFERENCES Department(ID)
 
 );
 
@@ -45,12 +45,12 @@ CREATE TABLE Tasks(
     Description VARCHAR(255),
     ImportanceLevel INT, 
     EmployeeID INT NOT NULL,
-    FOREIGN KEY (EmployeeID) REFERENCES Employees(ID),
+    FOREIGN KEY (EmployeeID) REFERENCES Employees(ID)
 )
 
 CREATE TABLE ContactUs(
     ID INT PRIMARY KEY IDENTITY(1,1),
     Email VARCHAR(255) NOT NULL,
     Text VARCHAR(MAX),
-    SentAT DATETIME,
+    SentAT DATETIME
 )

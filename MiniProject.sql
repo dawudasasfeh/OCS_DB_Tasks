@@ -176,24 +176,24 @@ UPDATE StudentCourses SET Status = 'Completed' WHERE StudentID = 4 AND CourseID 
 
 --DELETE
     --1
-DELETE FROM StudentCourses WHERE StudentID = 16;
-DELETE FROM Students WHERE ID = 16;
-DELETE FROM Users WHERE ID = 16;
+DELETE StudentCourses FROM StudentCourses JOIN Students ON StudentCourses.StudentID = Students.ID WHERE Students.Name = 'Bilal Shaer';
+DELETE FROM Students WHERE Name = 'Bilal Shaer';
+DELETE FROM Users WHERE UserName = 'bilal.shaer';
 
     --2
-DELETE FROM StudentCourses WHERE CourseID = 8;
-DELETE FROM Courses WHERE ID = 8;
-DELETE FROM Users WHERE ID = (SELECT UserID FROM Instructors WHERE ID = (SELECT InstructorID FROM Courses WHERE ID = 8));
+DELETE StudentCourses FROM StudentCourses JOIN Courses ON StudentCourses.CourseID = Courses.ID WHERE Courses.Title = 'Digital Marketing';
+DELETE FROM Courses WHERE Title = 'Digital Marketing';
 
     --3
 DELETE FROM StudentCourses WHERE StudentID = 1 AND CourseID = 2;
 
     --4
-DELETE FROM StudentCourses WHERE Status = 'Dropped';
+DELETE StudentCourses FROM StudentCourses JOIN StudentCourses AS Dropped ON StudentCourses.StudentID = Dropped.StudentID WHERE Dropped.Status = 'Dropped';
+DELETE Students FROM Students LEFT JOIN StudentCourses ON Students.ID = StudentCourses.StudentID WHERE StudentCourses.ID IS NULL;
+DELETE Users FROM Users LEFT JOIN Students ON Users.ID = Students.UserID WHERE Users.Role = 'Student' AND Students.ID IS NULL;
 
     --5
 DELETE FROM StudentCourses WHERE Grade < 60;
-
 
 --JOIN
 
